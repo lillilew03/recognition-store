@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Recognition Points Store</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f5f6f7;
+      color: #333;
+    }
+
+    header {
+      background: #0f2a44;
+      color: white;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+
+    header p {
+      margin-top: .5rem;
+      font-size: 1rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 6px;
+      padding: 1rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    .card h3 {
+      margin: 1rem 0 .5rem;
+    }
+
+    .points {
+      font-weight: bold;
+      margin-bottom: .5rem;
+    }
+
+    .card button {
+      margin-top: auto;
+      padding: .75rem;
+      background: #0f2a44;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .card button:hover {
+      background: #163a5f;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: .85rem;
+      color: #666;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Recognition Points Store</h1>
+  <p>Redeem your recognition points for company apparel and gear</p>
+</header>
+
+<div class="container">
+  <div class="grid">
+
+    <!-- ITEM 1 -->
+    <div class="card">
+      <img src="https://via.placeholder.com/300x180" alt="Item">
+      <h3>Classic Logo T-Shirt</h3>
+      <p class="points">150 Points</p>
+      <button onclick="orderItem('Classic Logo T-Shirt', 150)">Order</button>
+    </div>
+
+    <!-- ITEM 2 -->
+    <div class="card">
+      <img src="https://via.placeholder.com/300x180" alt="Item">
+      <h3>Midweight Hoodie</h3>
+      <p class="points">300 Points</p>
+      <button onclick="orderItem('Midweight Hoodie', 300)">Order</button>
+    </div>
+
+    <!-- DUPLICATE UP TO 31 ITEMS -->
+    <!-- Change name + points only -->
+
+  </div>
+</div>
+
+<footer>
+  Internal use only. Items available while supplies last.<br />
+  Recognition points are managed by the company.
+</footer>
+
+<script>
+  function orderItem(itemName, points) {
+    const baseFormURL = "https://docs.google.com/forms/d/e/YOUR_FORM_ID/viewform";
+    
+    const params = new URLSearchParams({
+      "entry.1111111111": itemName,
+      "entry.2222222222": points
+    });
+
+    window.open(baseFormURL + "?" + params.toString(), "_blank");
+  }
+</script>
+
+</body>
+</html>
